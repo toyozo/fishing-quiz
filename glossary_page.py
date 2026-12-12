@@ -120,6 +120,7 @@ def render_glossary_html() -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>釣り用語集 | つれた日。</title>
   <meta name="description" content="{escape(desc)}">
+  <link rel="canonical" href="https://quiz.tsuretahi.jp/glossary.html">
 {_GA}
   <style>
 {_STYLE}
