@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>釣りクイズ | つれた日。</title>
+  <title>釣りクイズ｜魚・仕掛け・マナーを5問で楽しむ無料クイズ | つれた日。</title>
+  <meta name="description" content="魚種当て・仕掛け・釣り方・マナー・魚料理まで、約300問から5問ずつ出題する無料の釣りクイズ。登録なしで遊べて、解説つき。間違えた問題のおさらいや釣り用語集も。">
+  <link rel="canonical" href="https://quiz.tsuretahi.jp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="釣りクイズ｜魚・仕掛け・マナーを5問で楽しむ無料クイズ | つれた日。">
+  <meta property="og:description" content="魚種当て・仕掛け・釣り方・マナー・魚料理まで、約300問から5問ずつ出題する無料の釣りクイズ。登録なしで遊べて、解説つき。間違えた問題のおさらいや釣り用語集も。">
+  <meta property="og:url" content="https://quiz.tsuretahi.jp/">
+  <meta property="og:image" content="https://quiz.tsuretahi.jp/quiz-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="つれた日。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="釣りクイズ｜魚・仕掛け・マナーを5問で楽しむ無料クイズ | つれた日。">
+  <meta name="twitter:description" content="魚種当て・仕掛け・釣り方・マナー・魚料理まで、約300問から5問ずつ出題する無料の釣りクイズ。登録なしで遊べて、解説つき。間違えた問題のおさらいや釣り用語集も。">
+  <meta name="twitter:image" content="https://quiz.tsuretahi.jp/quiz-og.png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"釣りクイズ","alternateName":"つれた日。釣りクイズ","url":"https://quiz.tsuretahi.jp/","description":"魚種当て・仕掛け・釣り方・マナー・魚料理まで、約300問から5問ずつ出題する無料の釣りクイズ。登録なしで遊べて、解説つき。間違えた問題のおさらいや釣り用語集も。","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"つれた日。","url":"https://log.tsuretahi.jp/"}}
+  </script>
   <!-- Google tag (gtag.js) – 本番のみ読み込み -->
   <script>
     if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
@@ -338,6 +357,21 @@
       max-width:100%; height:auto; border-radius:12px;
       display:block; margin:0 auto;
     }
+    /* トップの説明（検索エンジンにも何のサイトかを伝える） */
+    .about-section { padding:8px 16px 40px; }
+    .about-inner { max-width:640px; margin:0 auto; color:var(--text); font-size:14px; line-height:1.85; }
+    .about-inner h2 { font-size:18px; font-weight:700; margin:28px 0 10px; color:var(--text); }
+    .about-inner h3 { font-size:15px; font-weight:700; margin:16px 0 4px; }
+    .about-inner p { color:var(--text2); }
+    .about-inner ol, .about-inner ul { padding-left:1.4em; color:var(--text2); }
+    .about-cats { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0 !important; margin-top:8px; }
+    .about-cats li { background:#fff; border:1px solid var(--border2); border-radius:999px; padding:2px 10px; font-size:12px; color:var(--text); }
+    .about-inner a { color:var(--primary); }
+    .series-links { list-style:none; padding:0 !important; display:grid; gap:8px; }
+    .series-links li { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 12px; }
+    .series-links strong { color:var(--text); }
+    .share-row { display:flex; gap:8px; justify-content:center; margin:0 0 12px; flex-wrap:wrap; }
+    .share-btn { border:1px solid var(--border2); background:#fff; color:var(--text); border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
     /* LP最下部の広告 */
     .lp-ad-section {
       background:var(--bg2); border-top:1px solid var(--border);
@@ -397,7 +431,7 @@
 
   <!-- ① START -->
   <div id="screen-start" class="screen active">
-    <div class="start-title">釣りクイズ</div>
+    <h1 class="start-title">釣りクイズ</h1>
     <div class="start-sub">知ると、次の釣りがもっと楽しくなる。<br>魚のこと、釣りのこと。気軽に楽しむ5問クイズ。</div>
     <div class="kpi-row" id="kpi-row">
       <div class="kpi-card"><div class="num" id="stat-total">0</div><div class="lbl">チャレンジした問題</div></div>
@@ -465,6 +499,10 @@
     <div class="result-msg" id="result-msg"></div>
     <div class="breakdown" id="breakdown"></div>
     <div class="result-outro" id="result-outro">次の釣りで<br>思い出してみてください。</div>
+    <div class="share-row">
+      <button class="share-btn" id="share-btn" type="button">結果をシェア</button>
+      <a class="share-btn" id="share-x" target="_blank" rel="noopener noreferrer">Xでポスト</a>
+    </div>
     <button class="btn-primary" id="retry-btn">もう一度やってみる</button>
     <button class="btn-ghost" id="result-home-btn">トップへ戻る</button>
     <!-- 広告セクション -->
@@ -535,6 +573,42 @@
 
 
 
+<!-- トップの説明 -->
+<section class="about-section" id="about-section">
+  <div class="about-inner">
+    <h2>釣りクイズは、釣りの知識を5問ずつ楽しむ無料クイズです</h2>
+    <p>魚の名前や生態、仕掛け・タックル、釣り方のコツ、釣り場のルールやマナー、釣った魚の料理まで、約300問の中から5問ずつ出題します。答えるたびに解説が出るので、遊びながら次の釣りに役立つことが覚えられます。会員登録やアプリのインストールは不要で、スマホのブラウザからすぐに遊べます。</p>
+
+    <h2>出題カテゴリ</h2>
+    <p>全17カテゴリ。「すべて」でまんべんなく出すことも、好きなカテゴリだけにしぼることもできます。</p>
+    <ul class="about-cats"><li>魚種当て</li><li>淡水魚・生態</li><li>海水魚・生態</li><li>釣り仕掛け・タックル</li><li>釣り方・テクニック</li><li>釣りのルール・マナー</li><li>釣り場・環境</li><li>料理・保存</li><li>ルアーフィッシング</li><li>エギング</li><li>アジング・メバリング</li><li>磯釣り・グレ釣り</li><li>投げ釣り</li><li>渓流釣り</li><li>ヘラブナ釣り</li><li>船釣り・オフショア</li><li>フライフィッシング</li></ul>
+
+    <h2>遊び方</h2>
+    <ol>
+      <li>「クイズをはじめる」を押すと、5問が出題されます（カテゴリは「カテゴリ・モード」で選べます）。</li>
+      <li>4つの選択肢から答えを選ぶと、正解と解説が表示されます。</li>
+      <li>5問終わると結果が出ます。間違えた問題は「あとでもう一度」にたまり、「おさらい」モードで復習できます。</li>
+    </ol>
+    <p>チャレンジした問題の数や正解率の流れ、続けた日数は「これまでの記録」で見られます。記録はお使いのブラウザの中だけに保存されます。</p>
+
+    <h2>よくある質問</h2>
+    <h3>無料ですか？</h3>
+    <p>はい、すべて無料で遊べます。</p>
+    <h3>釣りの初心者でも楽しめますか？</h3>
+    <p>問題ごとに難しさ（★）がついていて、やさしい問題から上級者向けの問題まであります。わからなくても解説を読めば大丈夫です。</p>
+    <h3>釣りの言葉がわかりません</h3>
+    <p>問題の中の釣り用語は、タップすると意味が出ます。まとめて読みたいときは<a href="/glossary.html">釣り用語集</a>をどうぞ。</p>
+
+    <h2>「つれた日。」のほかのアプリ</h2>
+    <ul class="series-links">
+      <li><a href="https://log.tsuretahi.jp/"><strong>つれた日。フィールドノート</strong></a>：撮った写真を選ぶだけで、釣果を記録できる釣りノート。</li>
+      <li><a href="https://tide.tsuretahi.jp/"><strong>しおみん</strong></a>：全国の潮見表。潮汐・天気・風・波を、登録なしで。</li>
+      <li><a href="https://recipe.tsuretahi.jp/"><strong>魚のさばき方・レシピ</strong></a>：釣った魚の捌き方とレシピを、魚種別にまとめたリンク集。</li>
+      <li><a href="https://camp.tsuretahi.jp/"><strong>キャンプのしおり</strong></a>：グループキャンプの持ち物を、みんなで分担・チェック。</li>
+    </ul>
+  </div>
+</section>
+
 <!-- LP用広告セクション（フッター直前） -->
 <section class="lp-ad-section" id="lp-ad-section">
   <div class="lp-ad-inner">
@@ -569,6 +643,10 @@
     <div class="site-footer-tagline">たのしいをつろう。</div>
     <div class="site-footer-links">
       <a href="/glossary.html">釣り用語集</a>
+      <a href="https://log.tsuretahi.jp/">釣果記録（フィールドノート）</a>
+      <a href="https://tide.tsuretahi.jp/">潮見表（しおみん）</a>
+      <a href="https://recipe.tsuretahi.jp/">魚のさばき方・レシピ</a>
+      <a href="https://camp.tsuretahi.jp/">キャンプのしおり</a>
       <a href="/privacy.html">プライバシーポリシー</a>
       <a href="mailto:tsuretahi@gmail.com">お問い合わせ</a>
     </div>
@@ -647,6 +725,9 @@ function show(id) {
   // 結果画面ではLP広告を非表示（結果画面内の広告のみ表示）
   const lpAd = document.getElementById('lp-ad-section');
   if (lpAd) lpAd.style.display = id === 'screen-result' ? 'none' : '';
+  const about = document.getElementById('about-section');
+  // 初回はトップを挟まず出題するので、出題中も説明を残す（結果・記録などの画面では隠す）
+  if (about) about.style.display = (id === 'screen-start' || id === 'screen-question') ? '' : 'none';
 }
 
 async function loadCategories() {
@@ -857,12 +938,29 @@ async function startQuiz() {
   renderQuestion(state.questions[0]);
 }
 
+const SHARE_URL = 'https://quiz.tsuretahi.jp/';
+function shareText(correct) { return `釣りクイズで${TOTAL}問中${correct}問正解しました🎣`; }
+function setShare(correct) {
+  const text = shareText(correct);
+  document.getElementById('share-x').href =
+    'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text + ' #つれた日') + '&url=' + encodeURIComponent(SHARE_URL);
+  const btn = document.getElementById('share-btn');
+  btn.onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: '釣りクイズ', text, url: SHARE_URL }); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(text + ' ' + SHARE_URL); btn.textContent = 'コピーしました'; } catch (e) {}
+    }
+  };
+}
+
 function showResult() {
   const correct = state.results.filter(r=>r.userCorrect).length;
   pushHistory({date:dateStr(), correct, total:TOTAL, mode:state.mode});
   soundForResult(correct, TOTAL);
   document.getElementById('result-score').textContent = `${correct} / ${TOTAL}`;
   document.getElementById('result-label').textContent = `${TOTAL}問中${correct}問正解`;
+  setShare(correct);
   const pct = correct/TOTAL;
   let icon='🎉', msg='';
   if (pct===1)      { icon='🎣'; msg='全問正解！\n釣りへの愛情が伝わります。'; }
